@@ -1,0 +1,14 @@
+# Artefatos gerados
+*.zip
+
+# Backups e temporários
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Nunca versionar segredos (defensivo — este projeto não tem nenhum)
+.env
+.env.*
+*.key
+.credentials.json

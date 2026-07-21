@@ -1,0 +1,90 @@
+/* Design System — tokens
+   Troque os valores desta seção pela sua marca. O resto do sistema continua valendo. */
+
+:root {
+  /* Marca */
+  --color-primary: #10293F;
+  --color-primary-soft: #1B3D59;
+  --color-secondary: #45E5E5;
+  --color-secondary-soft: #A6F2F2;
+  --color-accent: #FFB800;
+
+  /* Texto */
+  --color-text: #1A2632;
+  --color-text-muted: #5A6B7A;
+  --color-text-on-primary: #FFFFFF;
+
+  /* Superfície */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F5F8FA;
+  --color-border: #E1E8ED;
+
+  /* Estado (só para status do sistema) */
+  --color-success: #0E9F6E;
+  --color-warning: #F59E0B;
+  --color-danger: #DC2626;
+
+  /* Tipografia */
+  --font-title: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --text-caption: 0.875rem;  /* 14px */
+  --text-body: 1.125rem;     /* 18px — mínimo do corpo */
+  --text-section: 1.5rem;    /* 24px */
+  --text-page: 1.875rem;     /* 30px */
+  --text-kpi: 2.875rem;      /* 46px */
+
+  --leading-body: 1.5;
+  --leading-title: 1.2;
+
+  /* Espaçamento — escala de 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Forma */
+  --radius: 8px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 12px rgba(16, 41, 63, 0.08);
+  --tap-min: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #10293F;
+    --color-bg-alt: #16344E;
+    --color-text: #FFFFFF;
+    --color-text-muted: #A8BCCC;
+    --color-border: #1F4460;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  line-height: var(--leading-title);
+  color: var(--color-primary);
+}
+
+/* Hero sem sobreposição no celular */
+.hero { padding-bottom: var(--space-12); }
+.hero + .card-overlap { margin-top: -28px; position: relative; z-index: 3; }
+@media (max-width: 768px) {
+  .hero + .card-overlap { margin-top: var(--space-6); }
+}
+
+/* Tabela larga rola dentro dela mesma */
+.table-scroll { overflow-x: auto; max-width: 100%; }

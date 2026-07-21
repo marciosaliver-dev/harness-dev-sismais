@@ -1,0 +1,92 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "kimi-for-coding/kimi-for-coding",
+  "small_model": "kimi-for-coding/kimi-for-coding-highspeed",
+  "instructions": [
+    "~/.claude/CLAUDE.md"
+  ],
+  "lsp": true,
+  "formatter": true,
+  "share": "disabled",
+  "autoupdate": "notify",
+  "permission": {
+    "edit": "ask",
+    "webfetch": "ask",
+    "bash": {
+      "*": "ask",
+      "git *": "allow",
+      "git push --force*": "deny",
+      "git reset --hard*": "deny",
+      "pnpm *": "allow",
+      "npm *": "allow",
+      "npx *": "allow",
+      "rm *": "deny",
+      "rm -rf *": "deny"
+    }
+  },
+  "agent": {
+    "build": {
+      "mode": "primary",
+      "description": "Implementacao do dia a dia — edita codigo e roda o portao de qualidade",
+      "model": "kimi-for-coding/kimi-for-coding",
+      "temperature": 0.3,
+      "permission": { "edit": "allow", "bash": "allow" }
+    },
+    "heavy": {
+      "mode": "primary",
+      "description": "Refactor grande, base longa, tarefa dificil — modelo mais forte da assinatura",
+      "model": "kimi-for-coding/k3",
+      "temperature": 0.3,
+      "permission": { "edit": "allow", "bash": "allow" }
+    },
+    "plan": {
+      "mode": "primary",
+      "description": "Planejamento e analise — nao edita nada",
+      "model": "kimi-for-coding/k3",
+      "temperature": 0.1,
+      "permission": { "edit": "deny", "bash": "ask" }
+    },
+    "explorer": {
+      "mode": "subagent",
+      "description": "Leitura rapida da base — somente leitura",
+      "model": "kimi-for-coding/kimi-for-coding-highspeed",
+      "temperature": 0.3,
+      "permission": { "edit": "deny", "bash": "deny" }
+    },
+    "reviewer": {
+      "mode": "subagent",
+      "description": "Review adversarial de bugs, seguranca e boas praticas — segunda cabeca, outro fornecedor",
+      "model": "zhipuai-coding-plan/glm-5.2",
+      "temperature": 0.2,
+      "permission": { "edit": "deny", "bash": "allow" }
+    },
+    "tester": {
+      "mode": "subagent",
+      "description": "Escreve e roda testes",
+      "model": "kimi-for-coding/kimi-for-coding",
+      "temperature": 0.4,
+      "permission": { "edit": "allow", "bash": "allow" }
+    },
+    "docs": {
+      "mode": "subagent",
+      "description": "Documentacao, README, changelog",
+      "model": "kimi-for-coding/kimi-for-coding-highspeed",
+      "temperature": 0.5,
+      "permission": { "edit": "allow", "bash": "deny" }
+    },
+    "cc-exec": {
+      "mode": "primary",
+      "description": "Executor do handoff vindo do Claude Code — le .claude/handoff-opencode.md e roda o backlog tarefa a tarefa",
+      "model": "kimi-for-coding/kimi-for-coding",
+      "temperature": 0.3,
+      "permission": { "edit": "allow", "bash": "allow" }
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "local",
+      "command": ["npx", "-y", "@upstash/context7-mcp"],
+      "enabled": true
+    }
+  }
+}

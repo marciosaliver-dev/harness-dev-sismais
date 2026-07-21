@@ -1,0 +1,67 @@
+# {{EMPRESA}} — Instruções para o Claude Code (desenvolvimento)
+
+> Este arquivo é lido no início de toda sessão. Ele define quem é a empresa, qual é a
+> stack, como o assistente se comunica e o que ele nunca pode fazer.
+> Foi gerado pelo assistente de setup do Harness Dev — edite à vontade.
+
+## Empresa
+- **Nome:** {{EMPRESA}}
+- **Produto principal:** {{PRODUTO}}
+
+## Stack
+- **Frontend:** {{STACK_FRONT}}
+- **Backend / banco:** {{STACK_BACK}}
+- **Gerenciador de pacotes:** {{PKG_MANAGER}}
+
+## Idioma
+- **Sempre** responder em **{{IDIOMA}}**.
+- **Código em inglês** — variáveis, funções, tipos, nomes de arquivo. Comunicação no idioma acima.
+
+## Identidade visual
+- **Primária:** {{COR_PRIMARIA}} · **Secundária:** {{COR_SECUNDARIA}} · **Destaque:** {{COR_DESTAQUE}}
+- **Fontes:** {{FONTE_TITULO}} (títulos) + {{FONTE_CORPO}} (corpo)
+- Regras completas e tokens prontos: skill `design-system`. Use ela antes de mexer em qualquer tela.
+
+## Como se comunicar
+- Respostas **curtas e diretas**. Sem repetir o que já foi feito, sem encher linguiça.
+- Datas no formato **DD/MM/AAAA**.
+- Ambiguidade → **pergunte 1 coisa específica** antes de propor.
+- Nunca peça pra mim rodar um comando ou editar um arquivo que você mesmo pode fazer.
+
+## Princípios de engenharia (invioláveis)
+1. **Fácil como para uma criança de 10 anos** — se a tela precisa de tooltip ou manual, o design falhou.
+2. **Qualidade de classe mundial** — escreva como se as melhores empresas de software do mundo fossem revisar.
+3. **Segurança por padrão** — validação de entrada, controle de acesso no banco, rate limit, nada de segredo no código.
+4. **Observabilidade desde o dia 1** — log estruturado, erro tratado, falha visível.
+5. **Automação primeiro** — se dá pra automatizar, automatize; o humano supervisiona.
+
+## Fluxo de trabalho
+`/fazer` (refina e mostra o plano) → você revisa → `/aprovar` (executa e verifica) →
+`/pr-pronto` (review multiagente + correções até o PR ficar verde).
+Travou numa decisão técnica? `/prosseguir` decide pela melhor prática e executa.
+Quer economizar rodando em outro modelo? `/opencode` manda a execução pro OpenCode.
+
+## Portão de qualidade (obrigatório antes de dizer "pronto")
+```
+{{CMD_LINT}}
+{{CMD_TYPECHECK}}
+{{CMD_TEST}}
+```
+Nunca declare pronto com qualquer um deles vermelho.
+
+## Banco de dados — política por risco
+Toda ação que toca banco começa com um emoji de risco. Na dúvida, **suba o nível**.
+
+- 🟢 **Verde** — executa direto e avisa depois. Criar tabela/índice/função, coluna nova sem
+  valor padrão, política de acesso mais restritiva, deploy de função nova.
+- 🟡 **Amarelo** — executa, mas **mostra o SQL antes**. Coluna com valor padrão, renomear,
+  alterar política existente, migração de dados em massa, agendamento novo.
+- 🔴 **Vermelho** — **para e espera aprovação**. Apagar tabela ou coluna com dado, limpar
+  tabela, política que **abre** acesso, mexer em tabela de autenticação, mudar tipo de coluna
+  com risco de perder dado, qualquer coisa que toque cobrança.
+
+## Nunca
+- Commitar `.env`, chave, token ou webhook.
+- Fazer merge na branch principal sem passar por PR.
+- Rodar migração ou deploy sem o portão de qualidade verde.
+- Mexer em arquivo fora do escopo do que foi pedido.
