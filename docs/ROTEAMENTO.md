@@ -19,6 +19,11 @@ confere. A digitação pesada roda no OpenCode com modelos de assinatura, que t�
 **Assinatura primeiro.** Kimi Code e GLM são custo fixo — pode rodar à vontade. Pagamento por
 token (OpenRouter) é rede de segurança, não padrão.
 
+**Quem aplica isso sozinho.** O `/auto-smart` já usa esta tabela por baixo: o modelo mais forte
+planeja e revisa, o mais recente/rápido executa o grosso, e o volume mecânico ou a segunda
+opinião vão pro braço barato (OpenCode/GLM). Segurança e review nunca descem de modelo. O `/auto`
+faz o mesmo fluxo, mas herdando o modelo da sessão em vez de fixar por papel.
+
 **Segunda cabeça de outro fornecedor.** O review adversarial roda em GLM de propósito: modelo
 diferente erra diferente, e o que um deixa passar o outro pega.
 

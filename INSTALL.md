@@ -38,10 +38,16 @@ opencode models        # confere o que ficou disponível
 Não assina Kimi Code nem GLM? Edite `~/.config/opencode/opencode.json` e troque os modelos
 pelos que você usa. A estrutura de agentes continua valendo.
 
-## 4. Testar
+## 4. Ligar o Ralph loop (opcional)
+
+O modo `/auto ralph` usa o plugin `ralph-loop`, que **não vem no pacote**. No Claude Code, rode
+`/plugin` e instale `ralph-loop`. Sem ele, `/auto` e `/auto-smart` rodam normal — só o modo
+`ralph` fica indisponível.
+
+## 5. Testar
 
 Abra o Claude Code e digite `/help`. Os comandos `/fazer`, `/aprovar`, `/prosseguir`,
-`/opencode`, `/pr-pronto` e `/fechar-deploy` devem aparecer.
+`/opencode`, `/pr-pronto`, `/fechar-deploy`, `/auto` e `/auto-smart` devem aparecer.
 
 ## Desinstalar
 

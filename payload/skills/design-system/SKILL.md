@@ -73,6 +73,25 @@ Respiro entre seções: 64px no desktop, 40px no celular.
 Se a tela tem tema escuro, o fundo é o navy `#10293F`, o texto vira branco e o cyan ganha
 força. Nunca inverta só o filtro — ajuste cor por cor.
 
+## Mobile e PWA
+
+Toda tela funciona no desktop **e** no celular — mobile não é o desktop encolhido.
+
+1. **Alvo de toque 44×44px** no mínimo, com respiro entre eles pra não errar o clique.
+2. **Teclado virtual não tapa** o campo ativo nem o botão de enviar. Tipo de teclado casa com o
+   campo (numérico, e-mail).
+3. **Sem rolagem horizontal na página.** Conteúdo largo (tabela, gráfico) rola dentro do próprio
+   bloco (`overflow-x: auto`).
+4. **Respiro entre seções:** 64px no desktop, 40px no celular.
+5. **PWA:** instalável e app-like, sim; não prometa comportamento nativo que a web não sustenta.
+
+## Estados de tela (nunca deixe em branco)
+
+Vazio, carregando e erro são telas de verdade. **Vazio** explica o que aparece ali e traz a ação
+de criar o primeiro item. **Carregando** usa esqueleto ou indicador. **Erro** diz o que fazer,
+não só o que quebrou, e oferece tentar de novo. Para o detalhe de UX de cada estado, fluxo e
+heurística, o árbitro é a skill `ux-ui`.
+
 ## Arquivos prontos
 
 - `tokens.css` — variáveis CSS, é só importar

@@ -92,5 +92,12 @@ if (Test-Path $claudeMd) {
   & (Join-Path $Root 'setup.ps1')
 }
 
+# 7) Ralph loop — plugin opcional (não vem no pacote; ligado pelo próprio Claude Code)
+Write-Host "`n-> Modo /auto ralph (opcional):" -ForegroundColor DarkGray
+Write-Host "   O loop auto-corretivo usa o plugin 'ralph-loop'. Sem ele, /auto e /auto-smart" -ForegroundColor DarkGray
+Write-Host "   rodam normal (passada única); só o modo 'ralph' fica indisponível." -ForegroundColor DarkGray
+Write-Host "   Pra ligar, no Claude Code:  /plugin  (procure e instale 'ralph-loop')." -ForegroundColor DarkGray
+
 Write-Host "`n== Concluído! ==" -ForegroundColor Green
 Write-Host "Abra o Claude Code e digite /help. Comece por /fazer para um plano antes de qualquer mudança."
+Write-Host "Fluxo autônomo: /auto (1 gate) ou /auto-smart (modelo forte planeja, rápido executa)."

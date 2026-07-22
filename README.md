@@ -27,17 +27,24 @@ Detalhes e como ligar: [docs/ROTEAMENTO.md](docs/ROTEAMENTO.md).
 - **20 agentes técnicos** — backend, frontend, mobile (Android, iOS, multiplataforma),
   desktop, QA, DevOps, FinOps, observabilidade, DBA, segurança, tech lead, code reviewer,
   UX designer, product manager, scrum master, business analyst e tech writer.
-- **6 comandos de fluxo:**
+- **8 comandos de fluxo:**
   - `/fazer` — refina o pedido e mostra um plano antes de mexer em qualquer coisa
   - `/aprovar` — executa o plano e roda a verificação obrigatória no final
   - `/prosseguir` — decide um detalhe técnico por você, pela melhor prática
   - `/opencode` — manda a execução para o OpenCode e reassume no final
   - `/pr-pronto` — review multiagente do PR até bater os 8 critérios de merge-safety
   - `/fechar-deploy` — merge, deploy e conferência de que tudo realmente subiu
+  - `/auto` — do pedido ao PR verde sozinho: planeja em sprints, você aprova uma vez, executa
+    até o fim (`/auto+` e `/auto noite` vão direto, sem gate)
+  - `/auto-smart` — igual ao `/auto`, mas com modelo fixado por papel: o mais inteligente
+    planeja e revisa, o mais recente/rápido executa o grosso
 - **Skill `design-system`** — paleta, tipografia, escala de tamanho, espaçamento e regras de
   layout, com `tokens.css` e preset de Tailwind prontos. Vem com as cores de exemplo
   (navy `#10293F`, cyan `#45E5E5`, yellow `#FFB800`, Poppins + Inter) e uma seção clara para
   você trocar pela sua marca.
+- **Skill `ux-ui`** — princípios de usabilidade (Nielsen, Krug, "não me faça pensar"), estados
+  de tela (vazio/carregando/erro/offline), regras de mobile/PWA e checklist. É o par do
+  `design-system`: um cuida do *como o usuário entende*, o outro dos *tokens visuais*.
 - **Configuração das duas ferramentas** — `settings.json` do Claude Code (permissões seguras,
   bloqueio de `rm -rf`, push forçado e leitura de `.env`) e `opencode.json` com os agentes
   `build`, `heavy`, `plan`, `explorer`, `reviewer`, `tester`, `docs` e `cc-exec`.
@@ -76,6 +83,26 @@ Prefere na mão? [INSTALL.md](INSTALL.md).
 3. `/aprovar` executa e roda lint, typecheck e teste no final.
 4. Tarefa grande e mecânica? `/opencode` manda pro modelo de assinatura.
 5. Abriu PR? `/pr-pronto` revisa e corrige até ficar seguro pra merge.
+
+Quer do pedido ao PR verde num comando só? `/auto "o que você quer"` planeja em sprints, mostra
+o backlog pra você aprovar **uma vez**, e executa sozinho até o PR verde — sem mergear (produção
+é sempre você quem libera). `/auto-smart` faz o mesmo com o modelo mais forte planejando e o mais
+rápido executando.
+
+## Ligar o Ralph loop (opcional)
+
+O modo `/auto ralph` e `/auto-smart ralph` roda um **loop auto-corretivo**: em vez de uma passada
+única, o Claude re-injeta o mesmo objetivo a cada rodada, vê o próprio trabalho já feito e melhora
+em cima, até bater a promessa de conclusão ou o teto de iterações. Isso usa o plugin **`ralph-loop`**,
+que **não vem no pacote** — você liga pelo próprio Claude Code:
+
+1. No Claude Code, rode `/plugin`.
+2. Procure e instale **`ralph-loop`** (plugin oficial).
+3. Pronto: `/auto ralph "..."` passa a ficar disponível.
+
+Sem o plugin, `/auto` e `/auto-smart` rodam normal (passada única); só o modo `ralph` fica
+indisponível. O loop **sempre** roda com teto de iterações — automação sem desistência vira loop
+infinito, e a promessa de conclusão só sai com evidência real.
 
 ## Segurança
 

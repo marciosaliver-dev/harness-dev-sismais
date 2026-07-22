@@ -87,6 +87,14 @@ else
   bash "$ROOT/setup.sh"
 fi
 
+# Ralph loop — plugin opcional (não vem no pacote; ligado pelo próprio Claude Code)
+echo
+echo "-> Modo /auto ralph (opcional):"
+echo "   O loop auto-corretivo usa o plugin 'ralph-loop'. Sem ele, /auto e /auto-smart"
+echo "   rodam normal (passada única); só o modo 'ralph' fica indisponível."
+echo "   Pra ligar, no Claude Code:  /plugin   (procure e instale 'ralph-loop')."
+
 echo
 echo "== Concluído! =="
 echo "Abra o Claude Code e digite /help. Comece por /fazer para um plano antes de qualquer mudança."
+echo "Fluxo autônomo: /auto (1 gate) ou /auto-smart (modelo forte planeja, rápido executa)."
