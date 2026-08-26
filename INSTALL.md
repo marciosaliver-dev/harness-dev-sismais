@@ -31,11 +31,11 @@ Ou rode só o assistente:
 ## 3. Ligar o OpenCode (opcional)
 
 ```bash
-opencode auth login    # escolha kimi-for-coding, zhipuai-coding-plan, openrouter…
+opencode auth login    # escolha zhipuai-coding-plan, minimax-coding-plan, openrouter…
 opencode models        # confere o que ficou disponível
 ```
 
-Não assina Kimi Code nem GLM? Edite `~/.config/opencode/opencode.json` e troque os modelos
+Não assina GLM nem MiniMax? Edite `~/.config/opencode/opencode.json` e troque os modelos
 pelos que você usa. A estrutura de agentes continua valendo.
 
 ## 4. Ligar o Ralph loop (opcional)

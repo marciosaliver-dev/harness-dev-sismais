@@ -1,5 +1,5 @@
 ---
-description: Manda a execução da tarefa pro OpenCode (Kimi Code ou GLM) — o Claude planeja, confere e assume no final
+description: Manda a execução da tarefa pro OpenCode (GLM ou MiniMax) — o Claude planeja, confere e assume no final
 ---
 
 Use a skill `roteador-opencode`.

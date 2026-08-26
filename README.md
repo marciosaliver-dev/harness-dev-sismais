@@ -2,7 +2,7 @@
 
 Pacote pronto para deixar o **Claude Code** com um time de especialistas técnicos, comandos de
 fluxo, design system e **roteamento de modelos** — mandando a parte pesada para o **OpenCode**
-com Kimi Code ou GLM, que são assinatura de custo fixo.
+com GLM ou MiniMax, que são assinatura de custo fixo.
 
 Sem nenhuma chave ou dado sensível. Só configuração.
 
@@ -14,11 +14,11 @@ assinatura. Você gasta o modelo mais forte onde ele faz diferença, e o barato 
 | Tipo de tarefa | Onde roda | Modelo |
 |---|---|---|
 | Planejar, arquitetura, segurança, migração de risco | **Claude Code** | o mais forte |
-| Implementar o grosso, refactor grande, base longa | OpenCode | `kimi-for-coding/k3` |
-| Tarefa média do dia a dia | OpenCode | `kimi-for-coding/kimi-for-coding` |
-| Volume mecânico, docs, exploração | OpenCode | `kimi-for-coding/...-highspeed` |
-| Segunda opinião / review adversarial | OpenCode | `zhipuai-coding-plan/glm-5.2` |
-| Plano caiu | OpenCode | `openrouter/moonshotai/kimi-k2.7-code` |
+| Implementar o grosso, refactor grande, base longa | OpenCode | `zhipuai-coding-plan/glm-5.3` |
+| Tarefa média do dia a dia | OpenCode | `zhipuai-coding-plan/glm-5.2` |
+| Volume mecânico, docs, exploração | OpenCode | `zhipuai-coding-plan/glm-4.7` |
+| Segunda opinião / review adversarial | OpenCode | `minimax-coding-plan/MiniMax-M3` |
+| Plano caiu | OpenCode | `minimax-coding-plan/MiniMax-M3` |
 
 Detalhes e como ligar: [docs/ROTEAMENTO.md](docs/ROTEAMENTO.md).
 
